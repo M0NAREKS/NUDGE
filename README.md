@@ -33,6 +33,16 @@ The project is designed around a clear separation between the application layer,
 
 ---
 
+## Sign-in preview
+
+The Flutter app opens its Turkish sign-in screen in dark mode. This local web preview uses mock settings and a signed-out user in place of Firebase startup. No authentication request was made.
+
+<p align="center">
+  <img src="docs/screenshots/nudge.png" width="320" alt="NUDGE Turkish sign-in screen with email and password fields in dark mode" />
+</p>
+
+---
+
 ## Project status
 
 NUDGE is in active development. The repository contains the mobile/web client and backend integrations; a Firebase project and service credentials are required for a connected development build.
