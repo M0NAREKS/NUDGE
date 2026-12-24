@@ -33,29 +33,11 @@ The project is designed around a clear separation between the application layer,
 
 ---
 
-## Preview
+## Project status
 
-> Screenshots will be added here.
+NUDGE is in active development. The repository contains the mobile/web client and backend integrations; a Firebase project and service credentials are required for a connected development build.
 
-<!--
-
-Create:
-
-docs/screenshots/home.png
-docs/screenshots/food.png
-docs/screenshots/search.png
-docs/screenshots/coach.png
-
-Then replace this comment with:
-
-<p align="center">
-  <img src="docs/screenshots/home.png" width="22%" />
-  <img src="docs/screenshots/food.png" width="22%" />
-  <img src="docs/screenshots/search.png" width="22%" />
-  <img src="docs/screenshots/coach.png" width="22%" />
-</p>
-
--->
+For a technical overview, see [Application Architecture](#application-architecture). To run the project locally, start with [Getting Started](#getting-started).
 
 ---
 
@@ -297,7 +279,7 @@ If the upstream service cannot return usable results, the application can fall b
 
 Backend services are implemented using **Firebase Cloud Functions**.
 
-Current public endpoints:
+Current application-facing endpoints:
 
 | Endpoint | Purpose |
 |---|---|
@@ -362,7 +344,7 @@ Firebase Authentication manages user identity and sessions.
 
 Cloud Firestore stores application and user data.
 
-User documents and nested data are restricted to their respective owners through Firestore security rules.
+The repository includes Firestore security rules intended to restrict user documents and nested data to their respective owners. Check the rules in your deployment before using real user data.
 
 ### Cloud Functions
 
@@ -499,7 +481,7 @@ Before running the project, make sure you have:
 
 - Flutter SDK
 - Dart SDK
-- Node.js
+- Node.js 22 (as specified in `functions/package.json`)
 - Firebase project configuration
 - Required service credentials
 
@@ -590,14 +572,23 @@ A lightweight API smoke test is available under:
 functions/smoke_check.js
 ```
 
-Configure the environment:
+Run the smoke test against a Firebase project that you own or are authorized to test. Use a development account and keep the ID token out of version control.
+
+PowerShell:
+
+```powershell
+cd functions
+$env:NUDGE_BASE_URL = "https://<region>-<project-id>.cloudfunctions.net"
+$env:NUDGE_ID_TOKEN = "<development-account-id-token>"
+npm run smoke:api
+```
+
+Bash:
 
 ```bash
 cd functions
-
-set NUDGE_BASE_URL=https://us-central1-fitcoach-13e40.cloudfunctions.net
-set NUDGE_ID_TOKEN=your_firebase_id_token
-
+export NUDGE_BASE_URL="https://<region>-<project-id>.cloudfunctions.net"
+export NUDGE_ID_TOKEN="<development-account-id-token>"
 npm run smoke:api
 ```
 
@@ -642,7 +633,7 @@ Sensitive credentials should never be stored directly in the client application 
 
 External service credentials such as FatSecret and Groq credentials are intended to be consumed through backend services and environment configuration.
 
-Firestore access is restricted through repository-owned security rules.
+Review the repository’s Firestore rules and app configuration before deploying.
 
 ---
 
